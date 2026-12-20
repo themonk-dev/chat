@@ -10,11 +10,7 @@
     "fix": "ultracite fix",
     "prepare": "husky",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "cf:build": "opennextjs-cloudflare build",
-    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "cf:upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@ai-oauth-sdk/browser": "^1.0.2",
@@ -26,7 +22,6 @@
     "@ai-sdk/otel": "^1.0.15",
     "@ai-sdk/provider": "^4.0.2",
     "@ai-sdk/react": "4.0.16",
-    "@opennextjs/cloudflare": "1.20.1",
     "@openrouter/ai-sdk-provider": "^3.0.0",
     "@opentelemetry/api": "^1.9.1",
     "@opentelemetry/api-logs": "^0.200.0",
@@ -78,8 +73,7 @@
     "tailwindcss": "^4.3.2",
     "typescript": "^5.6.3",
     "ultracite": "^7.8.4",
-    "vitest": "^4.1.10",
-    "wrangler": "4.176.0"
+    "vitest": "^4.1.10"
   },
   "lint-staged": {
     "*": "corepack pnpm run fix --"

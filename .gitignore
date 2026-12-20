@@ -25,9 +25,3 @@ yarn-error.log*
 /playwright/*
 next-env.d.ts
 tsconfig.tsbuildinfo
-
-# cloudflare
-.open-next
-.wrangler
-.dev.vars*
-!.dev.vars.example
