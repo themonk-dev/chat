@@ -5,7 +5,7 @@
 
 <p align="center">
   Chat with seven AI providers using your own accounts. No signup, no API keys,
-  nothing stored on a server of ours.
+  no chats or tokens stored on a server of ours.
 </p>
 
 <p align="center">
@@ -25,6 +25,12 @@ by the AI SDK, with your token on the request. Chat history lives in
 
 There is no database, no session store, no accounts and no server-side model
 key — so there is nothing on our side to breach, and nothing to configure.
+
+The one thing counted is sign-ins. After you sign in, the provider name, your
+country and a keyed hash of your account's email (or its account id, when
+there is no email) go to a counter on themonk.dev. The email itself is never
+sent or kept, and the hash can't be turned back into it
+(`app/api/signin/route.ts`).
 
 The one server-side piece is a closed proxy at
 `app/api/[kind]/[id]/[[...path]]`, which exists because provider APIs are not
@@ -74,8 +80,13 @@ pnpm build      # production build
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fthemonk-dev%2Fchat)
 
-No environment variables are required. Set `NEXT_PUBLIC_CF_BEACON_TOKEN` to
-turn on Cloudflare Web Analytics; without it no beacon loads.
+No environment variables are required. Optional ones:
+
+- `NEXT_PUBLIC_CF_BEACON_TOKEN` turns on Cloudflare Web Analytics; without it no
+  beacon loads.
+- `SIGNIN_HASH_KEY` (a long random string) and `SIGNIN_EVENT_TOKEN` (the
+  counter's bearer token) turn on the sign-in count; without both nothing is
+  sent.
 
 The proxy route pins itself to the Node runtime —
 a V8-isolate runtime has the TLS fingerprint of a Cloudflare Worker, which the

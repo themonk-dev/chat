@@ -94,6 +94,11 @@ let tokenReply: () => Response = tokenResponse;
 
 function stubFetch(): void {
   globalThis.fetch = vi.fn((input: unknown, init: unknown) => {
+    // The sign-in count rides on the same fetch; it is not a token call.
+    if (String(input) === "/api/signin") {
+      return Promise.resolve(new Response(null, { status: 204 }));
+    }
+
     tokenCalls.push({
       body: String((init as { body?: unknown } | undefined)?.body ?? ""),
       url: String(input),

@@ -13,6 +13,7 @@ import {
 } from "react";
 import { useAttemptRunner } from "@/hooks/use-attempt-runner";
 import { usePasteFlow } from "@/hooks/use-paste-flow";
+import { reportSignin } from "@/lib/analytics/signin";
 import { tabNameFor } from "@/lib/oauth/auth-attempt";
 import { handshakePopupReceiver } from "@/lib/oauth/popup-handshake";
 import {
@@ -108,6 +109,7 @@ export function ProviderAuthProvider({ children }: { children: ReactNode }) {
    */
   const acceptTokens = useCallback((result: TokenSet) => {
     setTaggedTokens({ providerId: result.provider, tokens: result });
+    reportSignin(result);
   }, []);
 
   const showPasteUrl = useCallback((url: string) => {
