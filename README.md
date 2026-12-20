@@ -83,6 +83,9 @@ the proxy sends the published gemini-cli one that the SDK ships
 (`lib/oauth/proxy.ts`). It is a public desktop-client secret, not a
 confidential one; PKCE is what protects the flow.
 
+On Cloudflare Workers, `pnpm cf:deploy` builds with OpenNext and deploys the
+`chat` Worker from `wrangler.jsonc`. The Codex note above applies there too.
+
 `vercel.json` deploys `main` only — a preview per branch would be a second
 live copy of the proxy on a URL anyone holding it could use.
 
